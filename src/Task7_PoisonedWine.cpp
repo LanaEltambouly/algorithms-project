@@ -108,35 +108,45 @@ std::vector<int> generateOutcomes(const Schedule &schedule, int testers,
   return outcomes;
 }
 
-void checkTesters(int testers){
+void checkTesters(int testers, int poisonedBarrel) {
   auto [possible, schedule, decoder] = designWineTests(testers);
-  std::cout << "Testers: " << testers << '\n';
+  std::cout << "Testers: " << testers << (possible ? " Possible\n" : " Impossible\n");
   if (!possible) {
-    std::cout << "Impossible\n";
+    std::cout << "\n";
     return;
-  } else
-    std::cout << "Possible\n";
+  }
 
-  bool allCorrect = true;
-  // Try every barrel outcome as poisoned one
-  for (int b = 0; b < N; b++) {
-    auto outcomes = generateOutcomes(schedule, testers, b);
-    int identified = decoder(outcomes);
-    if (identified != b) {
-      std::cout << "  Failed to identify barrel: " << b << '\n';
-      allCorrect = false;
-      break;
+  // build schedule 
+  for (int t = 0; t < testers; t++) {
+    if (schedule[t][0].empty())
+      continue;
+    std::cout << "  Tester " << t << " barrel counts: ";
+    for (int d = 0; d < D; d++) {
+      std::cout << "Day" << d << "=" << schedule[t][d].size()
+                << (d + 1 < D ? ", " : "\n");
     }
   }
 
-  if (allCorrect) {
-    std::cout << "  All " << N << " barrels identified correctly.\n";
+  // test outcome
+  auto out = generateOutcomes(schedule, testers, poisonedBarrel);
+  std::cout << "  Test barrel " << poisonedBarrel << " using outcomes [";
+  for (int t = 0; t < testers; t++)
+    std::cout << out[t] << (t + 1 < testers ? "," : "");
+  std::cout << "], decoded: " << decoder(out) << "\n";
+
+  // Try every barrel outcome as poisoned one
+  for (int b = 0; b < N; b++) {
+    if (decoder(generateOutcomes(schedule, testers, b)) != b) {
+      std::cout << "  Failed at barrel " << b << "\n\n";
+      return;
+    }
   }
+  std::cout << "  All " << N << " barrels identified correctly.\n\n";
 }
 
 int main() {
-  checkTesters(10);
-  checkTesters(8);
-  checkTesters(3);
+  checkTesters(10, 600);
+  checkTesters(8, 250);
+  checkTesters(3, 470);
   return 0;
 }
