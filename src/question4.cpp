@@ -54,7 +54,7 @@ vector<char> point_coloring(int n, const vector<pair<int, int>> &points)
        {
             vector<int> trail;
             vector<bool> used(n, false);
-            vector<int> ptr(number_lines, 0); // 1. Add this: next index to check per line
+            vector<int> ptr(number_lines, 0); //  next index to check per line
             int currLine = start;
             char wantColor = 'B';
             while (true)
