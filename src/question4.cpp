@@ -60,7 +60,7 @@ vector<char> point_coloring(int n, const vector<pair<int, int>> &points)
             while (true)
             {
                 int chosen = -1;
-                // 2. Replace your for-loop with this while-loop
+                //
                 while (ptr[currLine] < (int)linepoints[currLine].size())
                 {
                     int pt = linepoints[currLine][ptr[currLine]++]; // 3. Move pointer forward
