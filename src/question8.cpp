@@ -75,7 +75,7 @@ return tiles;}
 
 int main(){
     //example
-    vector<tromino>tiles=tiletromino(2,0,0);//4*4 board and missing one at 0,0 coordinate
+    vector<tromino>tiles=tiletromino(3,5,3);//4*4 board and missing one at 0,0 coordinate
     for (const auto& t : tiles) {
         cout << t.color << ": ";
         for (int i = 0; i < 3; ++i) {

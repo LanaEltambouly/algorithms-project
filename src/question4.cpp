@@ -51,20 +51,21 @@ vector<char> point_coloring(int n, const vector<pair<int, int>> &points)
         // move on each line in the grid to see if it's broken
         // fix this line until it' balanced
         while (balance[start ]>= 2)
-        {
-            // that means that line need to be fixed
-            vector<int> trail;           // list of points we passed through
-            vector<bool> used(n, false); // mark all points of this line in the beginning unvisied
+       {
+            vector<int> trail;
+            vector<bool> used(n, false);
+            vector<int> ptr(number_lines, 0); // 1. Add this: next index to check per line
             int currLine = start;
             char wantColor = 'B';
             while (true)
             {
                 int chosen = -1;
-                for (int pt : linepoints[currLine])
+                // 2. Replace your for-loop with this while-loop
+                while (ptr[currLine] < (int)linepoints[currLine].size())
                 {
+                    int pt = linepoints[currLine][ptr[currLine]++]; // 3. Move pointer forward
                     if (!used[pt] && colors[pt] == wantColor)
                     {
-                        // pick valid point in the line with the color we need
                         chosen = pt;
                         break;
                     }
@@ -106,9 +107,8 @@ vector<char> point_coloring(int n, const vector<pair<int, int>> &points)
 int main()
 {
     // Our 5-point example: (x, y) coordinates
-    vector<pair<int, int>> points = {
-        {0, 0}, {1, 0}, {0, 1}, {1, 1}, {1, 2}};
-
+    vector<pair<int, int>> points = 
+{{0,3},{1,3},{4,3},{6,3}, {0,2},{2,2},{3,2},{5,2}, {1,1},{3,1},{5,1},{6,1}, {1,0},{2,0},{4,0},{6,0}};
     vector<char> colors = point_coloring(static_cast<int>(points.size()), points);
 
     for (size_t i = 0; i < points.size(); ++i)
